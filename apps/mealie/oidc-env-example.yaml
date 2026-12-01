@@ -1,0 +1,11 @@
+- name: OIDC_CONFIGURATION_URL
+  value: https://auth.home.bstjohn.net/application/o/mealie/.well-known/openid-configuration
+- name: OIDC_CLIENT_ID
+  value: mealie
+- name: OIDC_CLIENT_SECRET
+  valueFrom:
+    secretKeyRef:
+      name: authentik-secrets
+      key: MEALIE_OIDC_CLIENT_SECRET
+- name: OIDC_ADMIN_GROUP
+  value: 'authentik Admins'

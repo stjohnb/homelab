@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: immich
+spec:
+  ingressClassName: traefik-traefik
+  tls:
+    - hosts:
+        - immich.home.bstjohn.net
+      secretName: wildcard-home-tls
+  rules:
+    - host: immich.home.bstjohn.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: immich
+                port:
+                  number: 2283
